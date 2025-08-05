@@ -1,0 +1,8 @@
+# ninja log v6
+21	245	7761005277239072	CMakeFiles/OneEgrofAdar.dir/main.cpp.obj	632ec5ad337283b7
+64	1012	7756751277224355	TopDownThing.exe	2062def06833bd16
+245	1168	7761005279488493	OneEgrofAdar.exe	537f6365a2352907
+13	301	7761039263632772	build.ninja	fbf3a315fc0b49b4
+18	329	7761004468988884	CMakeFiles/OneEgrofAdar.dir/Classes/Map.cpp.obj	dbde61346f1ea750
+38	241	7761002835980685	CMakeFiles/OneEgrofAdar.dir/Classes/Character.cpp.obj	512cb44b7798fd61
+22	188	7761003309204948	CMakeFiles/OneEgrofAdar.dir/Classes/Item.cpp.obj	79933e219dc243ae
