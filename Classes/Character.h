@@ -20,12 +20,12 @@ public:
     explicit Character(const Texture2D &texture, float scale = 1, float walkSpeed = 4, float sprintSpeed = 8);
     void Tick(float DeltaTime);
 
-    void Render() const;
+    void Render(bool renderDebugColliders = false, Color color = GREEN) const;
 
     void SetWorldPos(const Vector2& pos) { WorldPos = pos; }
     [[nodiscard]] Vector2 GetWorldPos() const { return WorldPos; }
     void SetScreenPos(const WindowSettings& window);
     void SetScreenPos(const Vector2& pos) { ScreenPos = pos; }
-    [[nodiscard]]Rectangle GetCollisionRec(const WindowSettings& window) const;
+    [[nodiscard]]Rectangle GetCollisionRec() const;
     void UndoMovement() { WorldPos = WorldPosLastFrame; }
 };

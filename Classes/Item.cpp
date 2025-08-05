@@ -7,10 +7,18 @@ Item::Item(const Texture2D &texture, const Vector2 pos, const float scale) :
 
 }
 
-void Item::Render(const Vector2 charPos) const
+void Item::Render(const Vector2& charPos, const bool renderDebugColliders, const Color color) const
 {
-    const Vector2 ScreenPos(WorldPos - charPos);
-    DrawTextureEx(Texture, ScreenPos, 0, Scale, WHITE);
+    if (renderDebugColliders)
+    {
+        const Rectangle Rec = GetCollisionRec(charPos);
+        DrawRectangle(Rec.x, Rec.y, Rec.width, Rec.height, color);
+    }
+    else
+    {
+        const Vector2 ScreenPos(WorldPos - charPos);
+        DrawTextureEx(Texture, ScreenPos, 0, Scale, WHITE);
+    }
 }
 
 Rectangle Item::GetCollisionRec(const Vector2 &charPos) const

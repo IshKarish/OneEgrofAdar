@@ -22,11 +22,20 @@ void Character::Tick(float DeltaTime)
     if (Vector2Length(Direction) != 0) WorldPos += Vector2Normalize(Direction) * Speed;
 }
 
-void Character::Render() const
+void Character::Render(const bool renderDebugColliders, const Color color) const
 {
-    const Rectangle Source(0, 0, static_cast<float>(Texture.width), static_cast<float>(Texture.height));
-    const Rectangle Dest(ScreenPos.x, ScreenPos.y, Scale * static_cast<float>(Texture.width), Scale * static_cast<float>(Texture.height));
-    DrawTexturePro(Texture, Source, Dest, Vector2(0, 0), 0, WHITE);
+    if (renderDebugColliders)
+    {
+        const Rectangle Rec = GetCollisionRec();
+        DrawRectangle(Rec.x, Rec.y, Rec.width, Rec.height, color);
+    }
+    else
+    {
+        const Rectangle Source(0, 0, static_cast<float>(Texture.width), static_cast<float>(Texture.height));
+        const Rectangle Dest(ScreenPos.x, ScreenPos.y, Scale * static_cast<float>(Texture.width), Scale * static_cast<float>(Texture.height));
+        DrawTexturePro(Texture, Source, Dest, Vector2(0, 0), 0, WHITE);
+    }
+
 }
 
 void Character::SetScreenPos(const WindowSettings& window)
@@ -37,11 +46,11 @@ void Character::SetScreenPos(const WindowSettings& window)
         );
 }
 
-Rectangle Character::GetCollisionRec(const WindowSettings& window) const
+Rectangle Character::GetCollisionRec() const
 {
     return Rectangle(
         ScreenPos.x,
         ScreenPos.y,
-        static_cast<float>(window.width) * Scale,
-        static_cast<float>(window.height) * Scale);
+        static_cast<float>(Texture.width) * Scale,
+        static_cast<float>(Texture.height) * Scale);
 }

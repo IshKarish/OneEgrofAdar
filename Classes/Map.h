@@ -15,8 +15,8 @@ class Map
 public:
     explicit Map(const Texture2D& texture, float scale = 1);
 
-    void Render(const Vector2& worldPos) const;
-    [[nodiscard]] bool CheckForCollision(const Character& character, const WindowSettings& window) const;
+    void Render(const Vector2& worldPos, bool renderDebugColliders = false, Color color = RED) const;
+    [[nodiscard]] bool CheckForCollision(const Character& character) const;
 
     [[nodiscard]] Texture2D GetTexture() const { return Texture; }
     [[nodiscard]] float GetScale() const { return Scale; }
