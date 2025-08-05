@@ -1,5 +1,6 @@
 ﻿#include "Map.h"
 
+#include "Character.h"
 #include "Item.h"
 #include "raymath.h"
 
@@ -17,3 +18,16 @@ void Map::Render(const Vector2 &worldPos) const
         item.Render(worldPos);
 }
 
+bool Map::CheckForCollision(const Character& character, const WindowSettings& window) const
+{
+    for (Item item: Items)
+    {
+        const bool bCollision = CheckCollisionRecs(
+            character.GetCollisionRec(window),
+            item.GetCollisionRec(character.GetWorldPos()));
+
+        if (bCollision) return true;
+    }
+
+    return false;
+}

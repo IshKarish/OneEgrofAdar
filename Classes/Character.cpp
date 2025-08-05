@@ -42,6 +42,6 @@ Rectangle Character::GetCollisionRec(const WindowSettings& window) const
     return Rectangle(
         ScreenPos.x,
         ScreenPos.y,
-        window.width * Scale,
-        window.height * Scale);
+        static_cast<float>(window.width) * Scale,
+        static_cast<float>(window.height) * Scale);
 }

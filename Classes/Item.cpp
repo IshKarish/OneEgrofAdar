@@ -19,6 +19,6 @@ Rectangle Item::GetCollisionRec(const Vector2 &charPos) const
     return Rectangle(
         ScreenPos.x,
         ScreenPos.y,
-        Texture.width * Scale,
-        Texture.height * Scale);
+        static_cast<float>(Texture.width) * Scale,
+        static_cast<float>(Texture.height) * Scale);
 }

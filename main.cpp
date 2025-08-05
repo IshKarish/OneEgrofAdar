@@ -38,6 +38,14 @@ int main()
             Adar.GetWorldPos().x + Window.width > static_cast<float>(Map.GetTexture().width) * Map.GetScale() ||
             Adar.GetWorldPos().y + Window.height > static_cast<float>(Map.GetTexture().height) * Map.GetScale()) Adar.UndoMovement();
 
+        if (Map.CheckForCollision(Adar, Window)) Adar.UndoMovement();
+
+        const Rectangle rec = CoolTea.GetCollisionRec(Adar.GetWorldPos());
+        const Rectangle AdarRec = Adar.GetCollisionRec(Window);
+
+        DrawRectangle(rec.x, rec.y, rec.width, rec.height, RED);
+        DrawRectangle(AdarRec.x, AdarRec.y, AdarRec.width, AdarRec.height, GREEN);
+
         EndDrawing();
     }
 
