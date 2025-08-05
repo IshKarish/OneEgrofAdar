@@ -26,5 +26,6 @@ public:
     [[nodiscard]] Vector2 GetWorldPos() const { return WorldPos; }
     void SetScreenPos(const WindowSettings& window);
     void SetScreenPos(const Vector2& pos) { ScreenPos = pos; }
+    [[nodiscard]]Rectangle GetCollisionRec(const WindowSettings& window) const;
     void UndoMovement() { WorldPos = WorldPosLastFrame; }
 };

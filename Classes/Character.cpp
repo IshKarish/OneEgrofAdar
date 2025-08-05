@@ -36,3 +36,12 @@ void Character::SetScreenPos(const WindowSettings& window)
         static_cast<float>(window.height) / 2 - Scale * (0.5f * static_cast<float>(Texture.height))
         );
 }
+
+Rectangle Character::GetCollisionRec(const WindowSettings& window) const
+{
+    return Rectangle(
+        ScreenPos.x,
+        ScreenPos.y,
+        window.width * Scale,
+        window.height * Scale);
+}
