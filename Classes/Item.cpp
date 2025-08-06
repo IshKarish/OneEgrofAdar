@@ -1,10 +1,9 @@
 ﻿#include "Item.h"
 #include "raymath.h"
 
-Item::Item(const Texture2D &texture, const Vector2 pos, const float scale) :
-    Texture(texture), WorldPos(pos), Scale(scale)
+Item::Item(const std::string& name, const Texture2D &texture, const Vector2 pos, const float scale, const bool trigger) : Name(name),
+    Texture(texture), WorldPos(pos), Scale(scale), bTrigger(trigger)
 {
-
 }
 
 void Item::Render(const Vector2& charPos, const bool renderDebugColliders, const Color color) const

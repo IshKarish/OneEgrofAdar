@@ -46,13 +46,13 @@
 			{
 				"command" : 2,
 				"file" : 1,
-				"line" : 17,
+				"line" : 21,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 16,
+				"line" : 20,
 				"parent" : 0
 			},
 			{
@@ -104,7 +104,9 @@
 				0,
 				3,
 				5,
-				7
+				7,
+				9,
+				10
 			]
 		}
 	],
@@ -154,7 +156,9 @@
 				0,
 				3,
 				5,
-				7
+				7,
+				9,
+				10
 			]
 		},
 		{
@@ -170,7 +174,9 @@
 			[
 				2,
 				4,
-				6
+				6,
+				8,
+				11
 			]
 		}
 	],
@@ -219,6 +225,28 @@
 			"compileGroupIndex" : 0,
 			"path" : "Classes/Map.cpp",
 			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"path" : "Classes/Characters/BaseCharacter.h",
+			"sourceGroupIndex" : 2
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "Classes/Characters/BaseCharacter.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"compileGroupIndex" : 0,
+			"path" : "Classes/Characters/Player.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 2,
+			"path" : "Classes/Characters/Player.h",
+			"sourceGroupIndex" : 2
 		}
 	],
 	"type" : "EXECUTABLE"

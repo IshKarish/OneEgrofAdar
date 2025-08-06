@@ -11,6 +11,10 @@ add_executable(OneEgrofAdar main.cpp
         Classes/Item.cpp
         Classes/Map.h
         Classes/Map.cpp
+        Classes/Characters/BaseCharacter.h
+        Classes/Characters/BaseCharacter.cpp
+        Classes/Characters/Player.cpp
+        Classes/Characters/Player.h
 )
 
 find_package(raylib CONFIG REQUIRED)

@@ -22,10 +22,14 @@ public:
 
     void Render(bool renderDebugColliders = false, Color color = GREEN) const;
 
+    void UndoMovement() { WorldPos = WorldPosLastFrame; }
+
+    // Setters
     void SetWorldPos(const Vector2& pos) { WorldPos = pos; }
-    [[nodiscard]] Vector2 GetWorldPos() const { return WorldPos; }
     void SetScreenPos(const WindowSettings& window);
     void SetScreenPos(const Vector2& pos) { ScreenPos = pos; }
+
+    // Getters
+    [[nodiscard]] Vector2 GetWorldPos() const { return WorldPos; }
     [[nodiscard]]Rectangle GetCollisionRec() const;
-    void UndoMovement() { WorldPos = WorldPosLastFrame; }
 };

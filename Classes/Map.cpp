@@ -1,8 +1,8 @@
 ﻿#include "Map.h"
 
-#include "Character.h"
 #include "Item.h"
 #include "raymath.h"
+#include "Characters/BaseCharacter.h"
 
 Map::Map(const Texture2D &texture, const float scale) :
 Texture(texture), Scale(scale)
@@ -20,16 +20,14 @@ void Map::Render(const Vector2& worldPos, const bool renderDebugColliders, const
     }
 }
 
-bool Map::CheckForCollision(const Character& character) const
+const Item* Map::CheckForCollision(const BaseCharacter& character) const
 {
-    for (Item item: Items)
+    for (const Item& i: Items)
     {
-        const bool bCollision = CheckCollisionRecs(
-            character.GetCollisionRec(),
-            item.GetCollisionRec(character.GetWorldPos()));
+        const bool bCollision = CheckCollisionRecs(character.GetCollisionRec(), i.GetCollisionRec(character.GetWorldPos()));
 
-        if (bCollision) return true;
+        if (bCollision) return &i;
     }
 
-    return false;
+    return nullptr;
 }

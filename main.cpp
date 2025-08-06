@@ -1,9 +1,11 @@
-﻿#include "raylib.h"
+﻿#include <iostream>
+
+#include "raylib.h"
 
 #include "WindowSettings.h"
-#include "Classes/Character.h"
 #include "Classes/Item.h"
 #include "Classes/Map.h"
+#include "Classes/Characters/Player.h"
 
 int main()
 {
@@ -12,12 +14,13 @@ int main()
 
     Map Map(LoadTexture("Resources/maps/Magenta.png"), 4);
 
-    Character Adar(LoadTexture("Resources/characters/Adar.png"), 3);
+    Player Adar(LoadTexture("Resources/characters/Adar.png"), 3);
     Adar.SetScreenPos(Window);
     Adar.SetWorldPos(Vector2(200, 2540));
 
-    const Item CoolTea(LoadTexture("Resources/items/Tea-cool.png"), Vector2(1200, 900), 0.3f);
-    Map.AddItem(CoolTea);
+    Item CoolTea("Cool tea", LoadTexture("Resources/items/Tea-cool.png"), Vector2(1200, 900), 0.3f);
+    CoolTea.bTrigger = true;
+    //Map.AddItem(CoolTea);
 
     SetTargetFPS(60);
     while (!WindowShouldClose())
@@ -38,7 +41,11 @@ int main()
             Adar.GetWorldPos().x + Window.width > static_cast<float>(Map.GetTexture().width) * Map.GetScale() ||
             Adar.GetWorldPos().y + Window.height > static_cast<float>(Map.GetTexture().height) * Map.GetScale()) Adar.UndoMovement();
 
-        if (Map.CheckForCollision(Adar)) Adar.UndoMovement();
+        if (const Item* collision = Map.CheckForCollision(Adar))
+        {
+            if (!collision->bTrigger) Adar.UndoMovement();
+            std::cout << "Colliding " << collision->GetName() << std::endl;
+        }
 
         EndDrawing();
     }
