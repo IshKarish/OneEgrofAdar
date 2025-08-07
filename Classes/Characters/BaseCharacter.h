@@ -21,9 +21,8 @@ public:
     explicit BaseCharacter(const Texture2D &texture, float scale = 1, float walkSpeed = 4, float sprintSpeed = 8);
     virtual ~BaseCharacter() = default;
 
-    void Render(bool renderDebugColliders = false, Color color = GREEN) const;
-
     virtual void Tick(float DeltaTime) = 0;
+    void Render(bool renderDebugColliders = false, Color color = GREEN) const;
 
     void UndoMovement() { WorldPos = WorldPosLastFrame; }
 

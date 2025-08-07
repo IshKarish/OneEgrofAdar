@@ -2,7 +2,7 @@
 
 struct WindowSettings
 {
-    const int width;
-    const int height;
-    const char* name;
+    const int Width;
+    const int Height;
+    const char* Name;
 };

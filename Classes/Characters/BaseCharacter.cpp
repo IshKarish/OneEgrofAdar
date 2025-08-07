@@ -30,8 +30,8 @@ void BaseCharacter::Render(const bool renderDebugColliders, const Color color) c
 void BaseCharacter::SetScreenPos(const WindowSettings& window)
 {
     ScreenPos = Vector2(
-        static_cast<float>(window.width) / 2 - Scale * (0.5f * static_cast<float>(Texture.width)),
-        static_cast<float>(window.height) / 2 - Scale * (0.5f * static_cast<float>(Texture.height))
+        static_cast<float>(window.Width) / 2 - Scale * (0.5f * static_cast<float>(Texture.width)),
+        static_cast<float>(window.Height) / 2 - Scale * (0.5f * static_cast<float>(Texture.height))
         );
 }
 
