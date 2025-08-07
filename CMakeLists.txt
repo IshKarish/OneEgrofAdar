@@ -15,6 +15,8 @@ add_executable(OneEgrofAdar main.cpp
         Classes/Characters/ChildCharacters/Player.cpp
         Classes/Characters/ChildCharacters/Enemy.h
         Classes/Characters/ChildCharacters/Enemy.cpp
+        Classes/Components/HealthComponent.h
+        Classes/Components/HealthComponent.cpp
 )
 
 find_package(raylib CONFIG REQUIRED)

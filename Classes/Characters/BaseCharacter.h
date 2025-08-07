@@ -1,37 +1,47 @@
 ﻿#pragma once
 #include <raylib.h>
 
+class HealthComponent;
 struct WindowSettings;
 
 class BaseCharacter
 {
 protected:
-    Texture2D Texture;
-    Vector2 ScreenPos;
-    Vector2 WorldPos;
-    Vector2 WorldPosLastFrame;
+    Texture2D texture_;
+    Vector2 screen_pos_;
+    Vector2 world_pos_;
+    Vector2 world_pos_last_frame_;
 
-    const float Scale;
+    const float scale_;
 
-    const float WalkSpeed;
-    const float SprintSpeed;
-    bool bIsSprinting;
+    const float walk_speed_;
+    const float sprint_speed_;
+    bool is_sprinting_;
+
+    Vector2 velocity_;
+    int direction_;
 
 public:
     explicit BaseCharacter(const Texture2D &texture, float scale = 1, float walkSpeed = 4, float sprintSpeed = 8);
-    virtual ~BaseCharacter() = default;
+    virtual ~BaseCharacter();
 
-    virtual void Tick(float DeltaTime) = 0;
-    void Render(bool renderDebugColliders = false, Color color = GREEN) const;
+    virtual void Tick(float DeltaTime);
+    virtual void Render(bool renderDebugColliders = false, Color color = GREEN);
+    void RenderHealth(const Vector2& position, float fontSize = 24, Color color = RED) const;
+    void RenderHealth(float fontSize = 24, Color color = RED) const;
 
-    void UndoMovement() { WorldPos = WorldPosLastFrame; }
+    void UndoMovement() { world_pos_ = world_pos_last_frame_; }
 
     // Setters
-    void SetWorldPos(const Vector2& pos) { WorldPos = pos; }
+    void SetWorldPos(const Vector2& pos) { world_pos_ = pos; }
     void SetScreenPos(const WindowSettings& window);
-    void SetScreenPos(const Vector2& pos) { ScreenPos = pos; }
+    void SetScreenPos(const Vector2& pos) { screen_pos_ = pos; }
 
     // Getters
-    [[nodiscard]] Vector2 GetWorldPos() const { return WorldPos; }
+    [[nodiscard]] Vector2 GetWorldPos() const { return world_pos_; }
+    [[nodiscard]] Vector2 GetScreenPos() const { return screen_pos_; }
     [[nodiscard]]Rectangle GetCollisionRec() const;
+
+    // Components
+    HealthComponent* health_comp_;
 };

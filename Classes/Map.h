@@ -8,9 +8,9 @@ class Item;
 
 class Map
 {
-    Texture2D Texture;
-    float Scale;
-    std::pmr::vector<Item> Items;
+    Texture2D texture_;
+    float scale_;
+    std::vector<Item> items_;
 
 public:
     explicit Map(const Texture2D& texture, float scale = 1);
@@ -18,7 +18,7 @@ public:
     void Render(const Vector2& worldPos, bool renderDebugColliders = false, Color color = RED) const;
     [[nodiscard]] const Item* CheckForCollision(const BaseCharacter& character) const;
 
-    [[nodiscard]] Texture2D GetTexture() const { return Texture; }
-    [[nodiscard]] float GetScale() const { return Scale; }
-    void AddItem(const Item& item) { Items.push_back(item); }
+    [[nodiscard]] Texture2D GetTexture() const { return texture_; }
+    [[nodiscard]] float GetScale() const { return scale_; }
+    void AddItem(const Item& item) { items_.push_back(item); }
 };

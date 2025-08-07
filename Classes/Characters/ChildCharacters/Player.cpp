@@ -1,17 +1,53 @@
 ﻿#include "Player.h"
 
-#include <raymath.h>
-
-void Player::Tick(float DeltaTime)
+void Player::Tick(const float DeltaTime)
 {
-    WorldPosLastFrame = WorldPos;
+    world_pos_last_frame_ = world_pos_;
 
-    Vector2 Direction(0, 0);
-    if (IsKeyDown(KEY_A)) Direction.x -= 1;
-    if (IsKeyDown(KEY_D)) Direction.x += 1;
-    if (IsKeyDown(KEY_W)) Direction.y -= 1;
-    if (IsKeyDown(KEY_S)) Direction.y += 1;
+    if (IsKeyDown(KEY_A)) velocity_.x -= 1;
+    if (IsKeyDown(KEY_D)) velocity_.x += 1;
+    if (IsKeyDown(KEY_W)) velocity_.y -= 1;
+    if (IsKeyDown(KEY_S)) velocity_.y += 1;
 
-    const float Speed = IsKeyDown(KEY_LEFT_SHIFT) ? SprintSpeed : WalkSpeed;
-    if (Vector2Length(Direction) != 0) WorldPos += Vector2Normalize(Direction) * Speed;
+    direction_ = velocity_.x != 0 ? velocity_.x : direction_;
+    is_sprinting_ = IsKeyDown(KEY_LEFT_SHIFT);
+
+    BaseCharacter::Tick(DeltaTime);
+}
+
+void Player::Render(const bool renderDebugColliders, const Color color)
+{
+    BaseCharacter::Render(renderDebugColliders, color);
+
+    Vector2 Origin;
+    Vector2 Offset;
+
+    if (direction_ > 0)
+    {
+        punch_rotation_ = IsMouseButtonDown(MOUSE_LEFT_BUTTON) ? 0 : -35;
+        Origin = Vector2(0, punch_.height * scale_);
+        Offset = Vector2(115, 155);
+        punch_collision_rec_ = Rectangle(
+            screen_pos_.x + Offset.x,
+            screen_pos_.y + Offset.y - punch_.height * scale_,
+            punch_.width * scale_,
+            punch_.height * scale_);
+    }
+    else
+    {
+        punch_rotation_ = IsMouseButtonDown(MOUSE_LEFT_BUTTON) ? 0 : 35;
+        Origin = Vector2(punch_.width * scale_, punch_.height * scale_);
+        Offset = Vector2(75, 155);
+        punch_collision_rec_ = Rectangle(
+            screen_pos_.x + Offset.x - punch_.width * scale_,
+            screen_pos_.y + Offset.y - punch_.height * scale_,
+            punch_.width * scale_,
+            punch_.height * scale_);
+    }
+
+    const Rectangle Source(0, 0, static_cast<float>(punch_.width) * direction_, static_cast<float>(punch_.height));
+    const Rectangle Dest(screen_pos_.x + Offset.x, screen_pos_.y + Offset.y, punch_.width * scale_, punch_.height * scale_);
+    DrawTexturePro(punch_, Source, Dest, Origin, punch_rotation_, WHITE);
+
+    if (renderDebugColliders) DrawRectangleLines(punch_collision_rec_.x, punch_collision_rec_.y, punch_collision_rec_.width, punch_collision_rec_.height, color);
 }

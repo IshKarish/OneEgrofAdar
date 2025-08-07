@@ -5,16 +5,16 @@
 #include "Characters/BaseCharacter.h"
 
 Map::Map(const Texture2D &texture, const float scale) :
-Texture(texture), Scale(scale)
+texture_(texture), scale_(scale)
 {
 
 }
 
 void Map::Render(const Vector2& worldPos, const bool renderDebugColliders, const Color color) const
 {
-    DrawTextureEx(Texture, worldPos * -1, 0, Scale, WHITE);
+    DrawTextureEx(texture_, worldPos * -1, 0, scale_, WHITE);
 
-    for (const Item& item: Items)
+    for (const Item& item: items_)
     {
         item.Render(worldPos, renderDebugColliders, color);
     }
@@ -22,7 +22,7 @@ void Map::Render(const Vector2& worldPos, const bool renderDebugColliders, const
 
 const Item* Map::CheckForCollision(const BaseCharacter& character) const
 {
-    for (const Item& i: Items)
+    for (const Item& i: items_)
     {
         const bool bCollision = CheckCollisionRecs(character.GetCollisionRec(), i.GetCollisionRec(character.GetWorldPos()));
 

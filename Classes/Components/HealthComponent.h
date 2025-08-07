@@ -1,0 +1,18 @@
+﻿#pragma once
+
+class HealthComponent
+{
+    const float max_health_;
+    float health_;
+
+    bool aive_;
+
+public:
+    explicit HealthComponent(float maxHealth = 100);
+
+    void TakeDamage(float amount);
+
+    // Getters
+    float GetHealth() const { return health_; }
+    bool GetAlive() const { return aive_; }
+};

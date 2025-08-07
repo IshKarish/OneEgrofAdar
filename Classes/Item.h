@@ -4,10 +4,10 @@
 
 class Item
 {
-    std::string Name;
-    Texture2D Texture;
-    Vector2 WorldPos;
-    float Scale;
+    std::string name_;
+    Texture2D texture_;
+    Vector2 world_pos_;
+    float scale_;
 
 public:
     explicit Item(const std::string& name, const Texture2D &texture, Vector2 pos = Vector2(0, 0), float scale = 1, bool trigger = false);
@@ -15,7 +15,7 @@ public:
     void Render(const Vector2& charPos, bool renderDebugColliders = false, Color color = RED) const;
 
     [[nodiscard]]Rectangle GetCollisionRec(const Vector2& charPos) const;
-    [[nodiscard]]std::string GetName() const { return Name; }
+    [[nodiscard]]std::string GetName() const { return name_; }
 
     bool bTrigger;
 };
