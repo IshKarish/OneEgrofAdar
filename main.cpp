@@ -5,7 +5,7 @@
 #include "Classes/Config.h"
 
 #include "Structs/WindowSettings.h"
-#include "Classes/Map.h"
+#include "Classes/Levels/Map.h"
 #include "Classes/Characters/ChildCharacters/Enemy.h"
 #include "Classes/Characters/ChildCharacters/Player.h"
 #include "Classes/GameManagement/Game.h"
@@ -19,14 +19,14 @@ int main()
 
     Player adar(LoadTexture("Resources/characters/Adar.png"), 3, 16);
     adar.SetScreenPos(window);
-    adar.SetWorldPos(Vector2(200, 2540));
+    adar.SetWorldPos(Vector2(1200, 800)); // Vector2(200, 2540)
 
-    Enemy bob(LoadTexture("Resources/characters/Adar.png"), 2);
+    Enemy bob(LoadTexture("Resources/characters/Adar.png"), 3);
     bob.SetTarget(&adar);
-    bob.SetWorldPos(Vector2(800, 2500));
+    bob.SetWorldPos(Vector2(200, 5000));
 
     Game game(window, *map, adar);
-    //game.AddEnemy(&bob);
+    game.AddEnemy(&bob);
 
     SetTargetFPS(60);
     while (!WindowShouldClose())

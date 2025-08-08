@@ -5,10 +5,10 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(OneEgrofAdar main.cpp
         Resources
-        Classes/Object.h
-        Classes/Object.cpp
-        Classes/Map.h
-        Classes/Map.cpp
+        Classes/Levels/Object.h
+        Classes/Levels/Object.cpp
+        Classes/Levels/Map.h
+        Classes/Levels/Map.cpp
         Classes/Characters/BaseCharacter.h
         Classes/Characters/BaseCharacter.cpp
         Classes/Characters/ChildCharacters/Player.h

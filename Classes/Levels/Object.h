@@ -1,4 +1,6 @@
 ﻿#pragma once
+#include <functional>
+#include <iostream>
 #include <raylib.h>
 #include <string>
 
@@ -18,4 +20,5 @@ public:
     [[nodiscard]]std::string GetName() const { return name_; }
 
     bool bTrigger;
+    std::function<void()> on_trigger_function;
 };

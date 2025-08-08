@@ -23,10 +23,15 @@ void Enemy::Tick(const float DeltaTime)
     velocity_ = Vector2Subtract(target_->GetScreenPos(), screen_pos_);
     if (Vector2Length(velocity_) < (texture_.width / 2) * scale_) velocity_ = Vector2(0, 0);
 
-    screen_pos_ = Vector2Subtract(world_pos_, target_->GetWorldPos());
+    UpdateScreenPos();
 
     BaseCharacter::Tick(DeltaTime);
 
     if (!health_comp_->GetAlive()) return;
     if (CheckCollisionRecs(GetCollisionRec(), target_->GetCollisionRec())) target_->health_comp_->TakeDamage(damage_per_sec_ * DeltaTime);
+}
+
+void Enemy::UpdateScreenPos()
+{
+    screen_pos_ = Vector2Subtract(world_pos_, target_->GetWorldPos());
 }
