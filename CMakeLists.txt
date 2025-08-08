@@ -19,8 +19,8 @@ add_executable(OneEgrofAdar main.cpp
         Classes/Components/HealthComponent.cpp
         Classes/GameManagement/Game.h
         Classes/GameManagement/Game.cpp
-        Classes/Config.h
-        Classes/Config.cpp
+        Classes/GameManagement/Config.h
+        Classes/GameManagement/Config.cpp
 )
 
 find_package(raylib CONFIG REQUIRED)

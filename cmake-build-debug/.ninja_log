@@ -4,7 +4,7 @@
 15	185	7762210987336739	CMakeFiles/OneEgrofAdar.dir/Classes/Characters/Player.cpp.obj	cc6b8e111b5312f7
 26	509	7763657319166355	CMakeFiles/OneEgrofAdar.dir/main.cpp.obj	632ec5ad337283b7
 19	417	7763104982038420	CMakeFiles/OneEgrofAdar.dir/Classes/Characters/BaseCharacter.cpp.obj	edb499a7db838f84
-10	513	7763657470832651	build.ninja	fbf3a315fc0b49b4
+10	513	7763658979030951	build.ninja	fbf3a315fc0b49b4
 15	566	7763655875673464	CMakeFiles/OneEgrofAdar.dir/Classes/Map.cpp.obj	dbde61346f1ea750
 595	1663	7763657324864278	OneEgrofAdar.exe	6633e8875d907ddb
 10	68	7763123329564837	CMakeFiles/OneEgrofAdar.dir/Classes/Characters/ChildCharacters/Player.cpp.obj	9fbee98ad1c571fa
@@ -15,3 +15,7 @@
 13	562	7763655875652082	CMakeFiles/OneEgrofAdar.dir/Classes/Object.cpp.obj	bfc2108dcbb012b7
 28	576	7763657319187231	CMakeFiles/OneEgrofAdar.dir/Classes/Levels/Object.cpp.obj	fc2ca5724fd880f6
 31	579	7763657319213681	CMakeFiles/OneEgrofAdar.dir/Classes/Levels/Map.cpp.obj	16d308c5585c68c7
+13	497	7763658988377026	CMakeFiles/OneEgrofAdar.dir/main.cpp.obj	632ec5ad337283b7
+20	505	7763658988450217	CMakeFiles/OneEgrofAdar.dir/Classes/GameManagement/Game.cpp.obj	63cb577fd569e
+9	498	7763659094364962	CMakeFiles/OneEgrofAdar.dir/Classes/GameManagement/Config.cpp.obj	693d43e0305fac40
+498	1598	7763659099255335	OneEgrofAdar.exe	efffb4b692e904e5

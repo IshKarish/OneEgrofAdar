@@ -2,7 +2,7 @@
 #include <string>
 
 #include "raylib.h"
-#include "Classes/Config.h"
+#include "Classes/GameManagement/Config.h"
 
 #include "Structs/WindowSettings.h"
 #include "Classes/Levels/Map.h"

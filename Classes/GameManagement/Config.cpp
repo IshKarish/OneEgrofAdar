@@ -1,4 +1,4 @@
-﻿#include "Config.h"
+﻿#include "../GameManagement/Config.h"
 
 #include <iostream>
 
