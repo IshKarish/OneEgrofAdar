@@ -27,5 +27,6 @@ void Enemy::Tick(const float DeltaTime)
 
     BaseCharacter::Tick(DeltaTime);
 
+    if (!health_comp_->GetAlive()) return;
     if (CheckCollisionRecs(GetCollisionRec(), target_->GetCollisionRec())) target_->health_comp_->TakeDamage(damage_per_sec_ * DeltaTime);
 }

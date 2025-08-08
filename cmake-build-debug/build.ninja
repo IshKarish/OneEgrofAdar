@@ -56,8 +56,8 @@ build CMakeFiles/OneEgrofAdar.dir/main.cpp.obj: CXX_COMPILER__OneEgrofAdar_unsca
   OBJECT_DIR = CMakeFiles\OneEgrofAdar.dir
   OBJECT_FILE_DIR = CMakeFiles\OneEgrofAdar.dir
 
-build CMakeFiles/OneEgrofAdar.dir/Classes/Item.cpp.obj: CXX_COMPILER__OneEgrofAdar_unscanned_Debug D$:/C++/OneEgrofAdar/Classes/Item.cpp || cmake_object_order_depends_target_OneEgrofAdar
-  DEP_FILE = CMakeFiles\OneEgrofAdar.dir\Classes\Item.cpp.obj.d
+build CMakeFiles/OneEgrofAdar.dir/Classes/Object.cpp.obj: CXX_COMPILER__OneEgrofAdar_unscanned_Debug D$:/C++/OneEgrofAdar/Classes/Object.cpp || cmake_object_order_depends_target_OneEgrofAdar
+  DEP_FILE = CMakeFiles\OneEgrofAdar.dir\Classes\Object.cpp.obj.d
   FLAGS = -g -std=gnu++20 -fdiagnostics-color=always
   INCLUDES = -isystem C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/include
   OBJECT_DIR = CMakeFiles\OneEgrofAdar.dir
@@ -98,6 +98,20 @@ build CMakeFiles/OneEgrofAdar.dir/Classes/Components/HealthComponent.cpp.obj: CX
   OBJECT_DIR = CMakeFiles\OneEgrofAdar.dir
   OBJECT_FILE_DIR = CMakeFiles\OneEgrofAdar.dir\Classes\Components
 
+build CMakeFiles/OneEgrofAdar.dir/Classes/GameManagement/Game.cpp.obj: CXX_COMPILER__OneEgrofAdar_unscanned_Debug D$:/C++/OneEgrofAdar/Classes/GameManagement/Game.cpp || cmake_object_order_depends_target_OneEgrofAdar
+  DEP_FILE = CMakeFiles\OneEgrofAdar.dir\Classes\GameManagement\Game.cpp.obj.d
+  FLAGS = -g -std=gnu++20 -fdiagnostics-color=always
+  INCLUDES = -isystem C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/include
+  OBJECT_DIR = CMakeFiles\OneEgrofAdar.dir
+  OBJECT_FILE_DIR = CMakeFiles\OneEgrofAdar.dir\Classes\GameManagement
+
+build CMakeFiles/OneEgrofAdar.dir/Classes/Config.cpp.obj: CXX_COMPILER__OneEgrofAdar_unscanned_Debug D$:/C++/OneEgrofAdar/Classes/Config.cpp || cmake_object_order_depends_target_OneEgrofAdar
+  DEP_FILE = CMakeFiles\OneEgrofAdar.dir\Classes\Config.cpp.obj.d
+  FLAGS = -g -std=gnu++20 -fdiagnostics-color=always
+  INCLUDES = -isystem C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/include
+  OBJECT_DIR = CMakeFiles\OneEgrofAdar.dir
+  OBJECT_FILE_DIR = CMakeFiles\OneEgrofAdar.dir\Classes
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target OneEgrofAdar
@@ -106,7 +120,7 @@ build CMakeFiles/OneEgrofAdar.dir/Classes/Components/HealthComponent.cpp.obj: CX
 #############################################
 # Link the executable OneEgrofAdar.exe
 
-build OneEgrofAdar.exe: CXX_EXECUTABLE_LINKER__OneEgrofAdar_Debug CMakeFiles/OneEgrofAdar.dir/main.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Item.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Map.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Characters/BaseCharacter.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Characters/ChildCharacters/Player.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Characters/ChildCharacters/Enemy.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Components/HealthComponent.cpp.obj | C$:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/debug/lib/raylib.lib C$:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/debug/lib/raylib.lib
+build OneEgrofAdar.exe: CXX_EXECUTABLE_LINKER__OneEgrofAdar_Debug CMakeFiles/OneEgrofAdar.dir/main.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Object.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Map.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Characters/BaseCharacter.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Characters/ChildCharacters/Player.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Characters/ChildCharacters/Enemy.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Components/HealthComponent.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/GameManagement/Game.cpp.obj CMakeFiles/OneEgrofAdar.dir/Classes/Config.cpp.obj | C$:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/debug/lib/raylib.lib C$:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/debug/lib/raylib.lib
   FLAGS = -g
   LINK_LIBRARIES = C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/debug/lib/raylib.lib  C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/debug/lib/raylib.lib  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\OneEgrofAdar.dir

@@ -1,6 +1,6 @@
 ﻿#include "Map.h"
 
-#include "Item.h"
+#include "Object.h"
 #include "raymath.h"
 #include "Characters/BaseCharacter.h"
 
@@ -14,19 +14,19 @@ void Map::Render(const Vector2& worldPos, const bool renderDebugColliders, const
 {
     DrawTextureEx(texture_, worldPos * -1, 0, scale_, WHITE);
 
-    for (const Item& item: items_)
+    for (const Object& object: objects_)
     {
-        item.Render(worldPos, renderDebugColliders, color);
+        object.Render(worldPos, renderDebugColliders, color);
     }
 }
 
-const Item* Map::CheckForCollision(const BaseCharacter& character) const
+const Object* Map::CheckForCollision(const BaseCharacter& character) const
 {
-    for (const Item& i: items_)
+    for (const Object& object: objects_)
     {
-        const bool bCollision = CheckCollisionRecs(character.GetCollisionRec(), i.GetCollisionRec(character.GetWorldPos()));
+        const bool bCollision = CheckCollisionRecs(character.GetCollisionRec(), object.GetCollisionRec(character.GetWorldPos()));
 
-        if (bCollision) return &i;
+        if (bCollision) return &object;
     }
 
     return nullptr;

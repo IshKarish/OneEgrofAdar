@@ -1,7 +1,11 @@
 ﻿#include "Player.h"
 
+#include "../../Components/HealthComponent.h"
+
 void Player::Tick(const float DeltaTime)
 {
+    if (!health_comp_->GetAlive()) return;
+
     world_pos_last_frame_ = world_pos_;
 
     if (IsKeyDown(KEY_A)) velocity_.x -= 1;

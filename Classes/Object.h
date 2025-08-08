@@ -2,7 +2,7 @@
 #include <raylib.h>
 #include <string>
 
-class Item
+class Object
 {
     std::string name_;
     Texture2D texture_;
@@ -10,7 +10,7 @@ class Item
     float scale_;
 
 public:
-    explicit Item(const std::string& name, const Texture2D &texture, Vector2 pos = Vector2(0, 0), float scale = 1, bool trigger = false);
+    explicit Object(const std::string& name, const Texture2D &texture, Vector2 pos = Vector2(0, 0), float scale = 1, bool trigger = false);
 
     void Render(const Vector2& charPos, bool renderDebugColliders = false, Color color = RED) const;
 

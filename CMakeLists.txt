@@ -5,8 +5,8 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(OneEgrofAdar main.cpp
         Resources
-        Classes/Item.h
-        Classes/Item.cpp
+        Classes/Object.h
+        Classes/Object.cpp
         Classes/Map.h
         Classes/Map.cpp
         Classes/Characters/BaseCharacter.h
@@ -17,6 +17,10 @@ add_executable(OneEgrofAdar main.cpp
         Classes/Characters/ChildCharacters/Enemy.cpp
         Classes/Components/HealthComponent.h
         Classes/Components/HealthComponent.cpp
+        Classes/GameManagement/Game.h
+        Classes/GameManagement/Game.cpp
+        Classes/Config.h
+        Classes/Config.cpp
 )
 
 find_package(raylib CONFIG REQUIRED)
