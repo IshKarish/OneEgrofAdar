@@ -21,6 +21,10 @@ add_executable(OneEgrofAdar main.cpp
         Classes/GameManagement/Game.cpp
         Classes/GameManagement/Config.h
         Classes/GameManagement/Config.cpp
+        Classes/Utilities.h
+        Classes/Utilities.cpp
+        Classes/FileUploader.h
+        Classes/FileUploader.cpp
 )
 
 find_package(raylib CONFIG REQUIRED)

@@ -4,7 +4,7 @@
 
 void Test()
 {
-    std::cout << "Yaba ye!" << std::endl;
+
 }
 
 Map* Config::Magenta()

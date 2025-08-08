@@ -28,14 +28,16 @@ int main()
     Game game(window, *map, adar);
     game.AddEnemy(&bob);
 
+    std::string text;
+
     SetTargetFPS(60);
     while (!WindowShouldClose())
     {
         BeginDrawing();
         ClearBackground(WHITE);
 
-        game.Render(true);
-        game.Tick(GetFrameTime());
+        //game.HandleGame(GetFrameTime());
+        game.HandleFileUpload();
 
         EndDrawing();
     }

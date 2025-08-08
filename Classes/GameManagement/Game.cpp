@@ -3,14 +3,14 @@
 #include "../Components/HealthComponent.h"
 
 Game::Game(WindowSettings& window, Map& map, Player& player) :
-    window_(&window), map_(&map), player_(&player), enable_enemy_tick(false)
+    window_(&window), map_(&map), player_(&player), enable_enemy_tick(false), uploader_()
 {
 
 }
 
-void Game::Tick(const float DeltaTime)
+void Game::Tick(const float deltaTime)
 {
-    player_->Tick(DeltaTime);
+    player_->Tick(deltaTime);
 
     if (player_->GetWorldPos().x < 0 ||
         player_->GetWorldPos().y < 0 ||
@@ -29,7 +29,7 @@ void Game::Tick(const float DeltaTime)
 
     for (Enemy* enemy : enemies_)
     {
-        if (enable_enemy_tick) enemy->Tick(DeltaTime);
+        if (enable_enemy_tick) enemy->Tick(deltaTime);
         else enemy->UpdateScreenPos();
 
         if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) && CheckCollisionRecs(player_->GetCollisionRec(), enemy->GetCollisionRec()))
@@ -55,4 +55,18 @@ void Game::Render(const bool renderDebugColliders)
     map_->RenderObjects(worldPos, renderDebugColliders);
 
     player_->RenderHealth(Vector2(10, 10), 32);
+}
+
+void Game::HandleGame(const float deltaTime, const bool renderDebugColliders)
+{
+    Render(renderDebugColliders);
+    Tick(deltaTime);
+}
+
+void Game::HandleFileUpload()
+{
+    DrawText("Please enter the path to the .txt file with your credit card information.", 10, 10, 20, DARKGRAY);
+
+    if (IsKeyPressed(KEY_ENTER)) uploader_.TryGetTxtFile();
+    else uploader_.GetUserInput();
 }

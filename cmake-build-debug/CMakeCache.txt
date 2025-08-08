@@ -324,6 +324,9 @@ raylib_INCLUDE_DIR:PATH=C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/
 //Path to a library.
 raylib_LIBRARY:FILEPATH=C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/debug/lib/raylib.lib
 
+//The directory containing a CMake configuration file for tinyfiledialogs.
+tinyfiledialogs_DIR:PATH=C:/Users/danie/.vcpkg-clion/vcpkg/installed/x64-windows/share/tinyfiledialogs
+
 
 ########################
 # INTERNAL cache entries
