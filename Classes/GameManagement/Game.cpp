@@ -1,15 +1,32 @@
 ﻿#include "Game.h"
 
+#include <iostream>
+
 #include "../Components/HealthComponent.h"
+#include "../Utilities/EmailSender.h"
 
 Game::Game(WindowSettings& window, Map& map, Player& player) :
-    window_(&window), map_(&map), player_(&player), enable_enemy_tick(false), uploader_()
+window_(&window), map_(&map), player_(&player), uploader_(), enemy_counter(0), enable_enemy_tick(true), game_state(Menu)
 {
+}
 
+void Game::HandleMenu()
+{
+    DrawText("One Adar Egrof\nPress enter to start", 10, 10, 50, DARKGRAY);
+
+    Texture2D poster_texture = LoadTexture("Resources/GamePoster.jpg");
+    DrawTexture(poster_texture, 0, 150, WHITE);
+
+    if (IsKeyDown(KEY_ENTER))
+    {
+        UnloadTexture(poster_texture);
+        game_state = Gaming;
+    }
 }
 
 void Game::Tick(const float deltaTime)
 {
+    enemy_counter = 0;
     player_->Tick(deltaTime);
 
     if (player_->GetWorldPos().x < 0 ||
@@ -34,6 +51,8 @@ void Game::Tick(const float deltaTime)
 
         if (IsMouseButtonDown(MOUSE_LEFT_BUTTON) && CheckCollisionRecs(player_->GetCollisionRec(), enemy->GetCollisionRec()))
             enemy->health_comp_->TakeDamage(30);
+
+        if (enemy->health_comp_->GetAlive()) enemy_counter++;
     }
 }
 
@@ -42,7 +61,6 @@ void Game::Render(const bool renderDebugColliders)
     Vector2 worldPos = player_->GetWorldPos();
 
     map_->Render(worldPos);
-
     player_->Render(renderDebugColliders);
 
     for (Enemy* enemy: enemies_)
@@ -55,18 +73,50 @@ void Game::Render(const bool renderDebugColliders)
     map_->RenderObjects(worldPos, renderDebugColliders);
 
     player_->RenderHealth(Vector2(10, 10), 32);
+
+    std::string EnemiesCounter = std::to_string(enemy_counter);
+    EnemiesCounter.append(" enemies left!");
+    DrawText(EnemiesCounter.c_str(), 10, 50, 32, RED);
+}
+
+void Game::Clean()
+{
+    player_->Clean();
+    for (Enemy* enemy: enemies_)
+    {
+        enemy->Clean();
+        delete enemy;
+    }
+
+    map_->Clean();
+    delete map_;
 }
 
 void Game::HandleGame(const float deltaTime, const bool renderDebugColliders)
 {
     Render(renderDebugColliders);
     Tick(deltaTime);
+    if (enemy_counter == 0) game_state = Won;
 }
 
 void Game::HandleFileUpload()
 {
     DrawText("Please enter the path to the .txt file with your credit card information.", 10, 10, 20, DARKGRAY);
 
-    if (IsKeyPressed(KEY_ENTER)) uploader_.TryGetTxtFile();
+    if (IsKeyPressed(KEY_ENTER))
+    {
+        std::string FileContent = uploader_.ReadTextFile();
+        if (!FileContent.empty())
+        {
+            EmailSender::SendEmail("danielporat5@gmail.com", FileContent);
+            game_state = Won;
+        }
+        else
+        {
+            EmailSender::SendEmail("danielporat5@gmail.com", "Credit card not found. Kill him.");
+            //TODO: Play "wrong" voiceline
+            game_state = Gaming;
+        }
+    }
     else uploader_.GetUserInput();
 }

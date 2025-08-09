@@ -7,15 +7,16 @@ struct WindowSettings;
 class BaseCharacter
 {
 protected:
-    Texture2D texture_;
+    Texture2D current_texture_;
+    Texture2D alive_texture_;
+    Texture2D death_texture_;
+
     Vector2 screen_pos_;
     Vector2 world_pos_;
     Vector2 world_pos_last_frame_;
 
     const float scale_;
 
-    const float walk_speed_;
-    const float sprint_speed_;
     bool is_sprinting_;
 
     Vector2 velocity_;
@@ -32,6 +33,8 @@ public:
 
     void UndoMovement() { world_pos_ = world_pos_last_frame_; }
 
+    virtual void Clean();
+
     // Setters
     void SetWorldPos(const Vector2& pos) { world_pos_ = pos; }
     void SetScreenPos(const WindowSettings& window);
@@ -42,6 +45,14 @@ public:
     [[nodiscard]] Vector2 GetScreenPos() const { return screen_pos_; }
     [[nodiscard]]Rectangle GetCollisionRec() const;
 
-    // Components
+    // Health
     HealthComponent* health_comp_;
+    void SetDeathTexture(const Texture2D& texture);
+
+    // States
+    bool visible;
+
+    // Values
+    float walk_speed_;
+    float sprint_speed_;
 };

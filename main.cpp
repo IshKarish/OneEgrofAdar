@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <string>
+#include <random>
 
 #include "raylib.h"
 #include "Classes/GameManagement/Config.h"
@@ -8,8 +9,11 @@
 #include "Classes/Levels/Map.h"
 #include "Classes/Characters/ChildCharacters/Enemy.h"
 #include "Classes/Characters/ChildCharacters/Player.h"
+#include "Classes/Components/HealthComponent.h"
 #include "Classes/GameManagement/Game.h"
 
+
+// If creating objects or enemies, do [new] (pointers)
 int main()
 {
     WindowSettings window(800, 800, "Adar");
@@ -17,18 +21,90 @@ int main()
 
     Map* map = Config::Magenta();
 
-    Player adar(LoadTexture("Resources/characters/Adar.png"), 3, 16);
+    // Player character
+    constexpr float character_scale = 3;
+    Player adar(LoadTexture("Resources/characters/Adar.png"), character_scale, 8, 16);
     adar.SetScreenPos(window);
-    adar.SetWorldPos(Vector2(1200, 800)); // Vector2(200, 2540)
+    adar.SetWorldPos(Vector2(200, 2540));
 
-    Enemy bob(LoadTexture("Resources/characters/Adar.png"), 3);
-    bob.SetTarget(&adar);
-    bob.SetWorldPos(Vector2(200, 5000));
-
+    // Game instance
     Game game(window, *map, adar);
-    game.AddEnemy(&bob);
+    game.enable_enemy_tick = false;
+    adar.health_comp_->on_death = [&game]
+    {
+        game.game_state = Lost;
+    };
 
-    std::string text;
+    // --------------OBJECTS--------------
+
+    // Haman
+    Object* haman = new Object("Haman the evil", LoadTexture("Resources/characters/Haman.png"), Vector2(2400, 2400), character_scale);
+    haman->visible = false;
+    map->AddObject(haman);
+
+    // --------------TRIGGERS--------------
+
+    // Enemy tick enable
+    Object* enemy_tick_enable = new Object("Enemy tick enable", LoadTexture("Resources/Empty.png"), Vector2(2750, 3700));
+    enemy_tick_enable->visible = false;
+    enemy_tick_enable->bTrigger = true;
+    enemy_tick_enable->on_trigger_function = [&game]
+    {
+        game.enable_enemy_tick = true;
+    };
+    map->AddObject(enemy_tick_enable);
+
+    // Haman cutscene
+    Object* haman_cutscene = new Object("Haman Cutscene", LoadTexture("Resources/Empty.png"), Vector2(2200, 2500));
+    haman_cutscene->visible = false;
+    haman_cutscene->bTrigger = true;
+    haman_cutscene->on_trigger_function = [&game, &enemy_tick_enable]
+    {
+        //TODO: Play haman cutscene
+        game.game_state = CreditCardInput;
+        enemy_tick_enable->visible = true;
+    };
+    map->AddObject(haman_cutscene);
+
+    // Tzipel cutscene
+    Object* tzipel_cutsene = new Object("Empty", LoadTexture("Resources/Empty.png"), Vector2(1300, 1000));
+    tzipel_cutsene->bTrigger = true;
+    tzipel_cutsene->on_trigger_function = [&haman, haman_cutscene]
+    {
+        //TODO: play tzipel cutscene
+        haman_cutscene->visible = true;
+        haman->visible = true;
+    };
+    map->AddObject(tzipel_cutsene);
+
+    // Opening cutscene
+    Object* opening_cutsene = new Object("Empty", LoadTexture("Resources/Empty.png"), Vector2(900, 2940));
+    opening_cutsene->bTrigger = true;
+    opening_cutsene->on_trigger_function = []
+    {
+        //TODO: play opening cutscene
+    };
+    map->AddObject(opening_cutsene);
+
+    // --------------ENEMIES--------------
+
+    for (int i = 0; i < 20; ++i)
+    {
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_int_distribution<> randX(0, 3000);
+        std::uniform_int_distribution<> randY(4000, 7000);
+        std::uniform_int_distribution<> randSpeed(2, 5);
+
+        Enemy* enemy = new Enemy(LoadTexture("Resources/characters/Enemy.png"), character_scale);
+        enemy->SetTarget(&adar);
+        enemy->SetWorldPos(Vector2(randX(gen), randY(gen)));
+        enemy->SetDeathTexture(LoadTexture("Resources/characters/Dead.png"));
+        enemy->walk_speed_ = randSpeed(gen);
+        game.AddEnemy(enemy);
+    }
+
+    // --------------GAME--------------
 
     SetTargetFPS(60);
     while (!WindowShouldClose())
@@ -36,11 +112,16 @@ int main()
         BeginDrawing();
         ClearBackground(WHITE);
 
-        //game.HandleGame(GetFrameTime());
-        game.HandleFileUpload();
+        if (game.game_state == Menu) game.HandleMenu();
+        if (game.game_state == Gaming) game.HandleGame(GetFrameTime(), true);
+        else if (game.game_state == CreditCardInput) game.HandleFileUpload();
+        else if (game.game_state == Won) DrawText("Holy shit you won", 50 , (window.height / 2), 72, GREEN);
+        else if (game.game_state == Lost) DrawText("You ded lol", 50 , (window.height / 2), 72, RED);
 
         EndDrawing();
     }
+
+    game.Clean();
 
     CloseWindow();
 }

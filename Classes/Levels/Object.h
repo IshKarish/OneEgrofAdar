@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include <functional>
-#include <iostream>
 #include <raylib.h>
 #include <string>
 
@@ -21,4 +20,8 @@ public:
 
     bool bTrigger;
     std::function<void()> on_trigger_function;
+
+    bool visible;
+
+    void Clean() { UnloadTexture(texture_); }
 };

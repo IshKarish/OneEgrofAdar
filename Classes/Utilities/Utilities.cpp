@@ -1,4 +1,6 @@
-﻿#include "Utilities.h"
+﻿#include "../Utilities/Utilities.h"
+
+#include "../../Structs/WindowSettings.h"
 
 std::string Utilities::CodepointToUtf8(const int key)
 {

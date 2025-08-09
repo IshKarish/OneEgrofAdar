@@ -29,23 +29,37 @@ void Map::RenderTop(const Vector2 &worldPos)
 
 void Map::RenderObjects(const Vector2 &worldPos, const bool renderDebugColliders, const Color color)
 {
-    for (const Object& object: objects_)
+    for (const Object* object: objects_)
     {
-        object.Render(worldPos, renderDebugColliders, color);
+        if (object->visible) object->Render(worldPos, renderDebugColliders, color);
     }
 }
 
 Object* Map::CheckForCollision(const BaseCharacter& character)
 {
-    for (Object& object: objects_)
+    for (Object* object: objects_)
     {
-        const bool bCollision = CheckCollisionRecs(
+        if (object->visible)
+        {
+            const bool bCollision = CheckCollisionRecs(
             character.GetCollisionRec(),
-            object.GetCollisionRec(character.GetWorldPos()));
+            object->GetCollisionRec(character.GetWorldPos()));
 
-        if (bCollision)
-            return &object;
+            if (bCollision)
+                return object;
+        }
     }
 
     return nullptr;
+}
+
+void Map::Clean()
+{
+    UnloadTexture(texture_);
+
+    for (Object* object: objects_)
+    {
+        object->Clean();
+        delete object;
+    }
 }

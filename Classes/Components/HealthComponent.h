@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <functional>
 
 class HealthComponent
 {
@@ -15,4 +16,7 @@ public:
     // Getters
     float GetHealth() const { return health_; }
     bool GetAlive() const { return aive_; }
+
+    // std functions
+    std::function<void()> on_death;
 };

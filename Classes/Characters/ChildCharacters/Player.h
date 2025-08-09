@@ -13,6 +13,8 @@ public:
     void Tick(float DeltaTime) override;
     void Render(bool renderDebugColliders = false, Color color = GREEN) override;
 
+    void Clean() override;
+
     // Getters
     [[nodiscard]] Rectangle GetPunchCollisionRec() const { return punch_collision_rec_; }
 };

@@ -13,7 +13,7 @@ class Map
     Texture2D texture_;
     Texture2D top_;
     float scale_;
-    std::vector<Object> objects_;
+    std::vector<Object*> objects_;
 
 public:
     explicit Map(const Texture2D& texture, float scale = 1);
@@ -28,7 +28,8 @@ public:
     [[nodiscard]] Texture2D GetTexture() const { return texture_; }
     [[nodiscard]] float GetScale() const { return scale_; }
 
-    void AddObject(const Object& object) { objects_.push_back(object); }
+    void AddObject(Object* object) { objects_.push_back(object); }
+    void Clean();
 
     bool IsTopValid() const { return IsTextureValid(top_); }
 };

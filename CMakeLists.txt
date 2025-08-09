@@ -21,11 +21,20 @@ add_executable(OneEgrofAdar main.cpp
         Classes/GameManagement/Game.cpp
         Classes/GameManagement/Config.h
         Classes/GameManagement/Config.cpp
-        Classes/Utilities.h
-        Classes/Utilities.cpp
-        Classes/FileUploader.h
-        Classes/FileUploader.cpp
+        Classes/Utilities/Utilities.h
+        Classes/Utilities/Utilities.cpp
+        Classes/Utilities/FileUploader.h
+        Classes/Utilities/FileUploader.cpp
+        Classes/Utilities/EmailSender.h
+        Classes/Utilities/EmailSender.cpp
+        Classes/Utilities/AudioPlayer.h
+        Classes/Utilities/AudioPlayer.cpp
 )
 
 find_package(raylib CONFIG REQUIRED)
 target_link_libraries(OneEgrofAdar PRIVATE raylib)
+
+find_package(CURL REQUIRED)
+target_link_libraries(OneEgrofAdar PRIVATE CURL::libcurl)
+
+target_link_libraries(OneEgrofAdar PRIVATE winmm)

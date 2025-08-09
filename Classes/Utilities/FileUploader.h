@@ -5,9 +5,10 @@ class FileUploader
 {
     std::string filePath;
 
-    std::string ReadTextFile();
-
 public:
     void GetUserInput();
-    void TryGetTxtFile();
+
+    std::string ReadTextFile();
+
+    bool SendEmail(const std::string& toEmail, const std::string& body);
 };

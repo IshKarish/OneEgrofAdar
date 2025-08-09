@@ -3,8 +3,8 @@
 #include <raymath.h>
 #include "../../Components/HealthComponent.h"
 
-Enemy::Enemy(const Texture2D &texture, const float scale, const float walkSpeed, const float sprintSpeed, const float damagePerSec) :
-    BaseCharacter(texture, scale, walkSpeed, sprintSpeed), target_(nullptr)
+Enemy::Enemy(const Texture2D &texture, const float scale, const float walkSpeed, const float sprintSpeed, const float damagePerSec) : BaseCharacter(
+    texture, scale, walkSpeed, sprintSpeed), target_(nullptr)
 {
     damage_per_sec_ = damagePerSec;
 
@@ -21,7 +21,7 @@ Enemy::Enemy(const Texture2D &texture, const float scale, const float walkSpeed,
 void Enemy::Tick(const float DeltaTime)
 {
     velocity_ = Vector2Subtract(target_->GetScreenPos(), screen_pos_);
-    if (Vector2Length(velocity_) < (texture_.width / 2) * scale_) velocity_ = Vector2(0, 0);
+    if (Vector2Length(velocity_) < (current_texture_.width / 2) * scale_) velocity_ = Vector2(0, 0);
 
     UpdateScreenPos();
 

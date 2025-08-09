@@ -2,6 +2,8 @@
 #include <raylib.h>
 #include <string>
 
+struct WindowSettings;
+
 class Utilities
 {
 public:

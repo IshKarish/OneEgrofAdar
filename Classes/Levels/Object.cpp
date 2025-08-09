@@ -2,8 +2,9 @@
 #include "raymath.h"
 
 Object::Object(const std::string& name, const Texture2D &texture, const Vector2 pos, const float scale, const bool trigger) : name_(name),
-    texture_(texture), world_pos_(pos), scale_(scale), bTrigger(trigger)
+    texture_(texture), world_pos_(pos), scale_(scale), bTrigger(trigger), visible(true)
 {
+
 }
 
 void Object::Render(const Vector2& charPos, const bool renderDebugColliders, const Color color) const

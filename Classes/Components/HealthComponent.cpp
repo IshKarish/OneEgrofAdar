@@ -13,5 +13,6 @@ void HealthComponent::TakeDamage(const float amount)
     {
         health_ = 0;
         aive_ = false;
+        if (on_death) on_death();
     }
 }

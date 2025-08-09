@@ -1,7 +1,6 @@
-﻿#include "FileUploader.h"
+﻿#include "../Utilities/FileUploader.h"
 
 #include <fstream>
-#include <iostream>
 #include <raylib.h>
 #include <sstream>
 
@@ -20,14 +19,9 @@ void FileUploader::GetUserInput()
 std::string FileUploader::ReadTextFile()
 {
     std::ifstream file(filePath);
-    if (!file) throw std::runtime_error("Failed to open file");
+    if (!file) return "";
 
     std::stringstream buffer;
     buffer << file.rdbuf();
     return buffer.str();
-}
-
-void FileUploader::TryGetTxtFile()
-{
-    std::cout << ReadTextFile() << std::endl;
 }

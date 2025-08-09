@@ -55,3 +55,9 @@ void Player::Render(const bool renderDebugColliders, const Color color)
 
     if (renderDebugColliders) DrawRectangleLines(punch_collision_rec_.x, punch_collision_rec_.y, punch_collision_rec_.width, punch_collision_rec_.height, color);
 }
+
+void Player::Clean()
+{
+    BaseCharacter::Clean();
+    UnloadTexture(punch_);
+}
