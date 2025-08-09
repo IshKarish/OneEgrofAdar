@@ -11,6 +11,7 @@
 #include "Classes/Characters/ChildCharacters/Player.h"
 #include "Classes/Components/HealthComponent.h"
 #include "Classes/GameManagement/Game.h"
+#include "Classes/Utilities/AudioPlayer.h"
 
 
 // If creating objects or enemies, do [new] (pointers)
@@ -30,9 +31,16 @@ int main()
     // Game instance
     Game game(window, *map, adar);
     game.enable_enemy_tick = false;
+    game.hit_sound_path = "Resources/audio/Tobey Maguire Scream.wav";
+
     adar.health_comp_->on_death = [&game]
     {
         game.game_state = Lost;
+    };
+
+    game.uploader_.on_upload_failed = []
+    {
+        AudioPlayer::PlayAudio("Resources/audio/Credit-card-failed.wav");
     };
 
     // --------------OBJECTS--------------
@@ -55,23 +63,23 @@ int main()
     map->AddObject(enemy_tick_enable);
 
     // Haman cutscene
-    Object* haman_cutscene = new Object("Haman Cutscene", LoadTexture("Resources/Empty.png"), Vector2(2200, 2500));
+    Object* haman_cutscene = new Object("Haman Cutscene", LoadTexture("Resources/Empty.png"), Vector2(2390, 2500));
     haman_cutscene->visible = false;
     haman_cutscene->bTrigger = true;
     haman_cutscene->on_trigger_function = [&game, &enemy_tick_enable]
     {
-        //TODO: Play haman cutscene
+        AudioPlayer::PlayAudio("Resources/audio/Haman-cutscene.wav");
         game.game_state = CreditCardInput;
         enemy_tick_enable->visible = true;
     };
     map->AddObject(haman_cutscene);
 
     // Tzipel cutscene
-    Object* tzipel_cutsene = new Object("Empty", LoadTexture("Resources/Empty.png"), Vector2(1300, 1000));
+    Object* tzipel_cutsene = new Object("Empty", LoadTexture("Resources/Empty.png"), Vector2(1900, 1000));
     tzipel_cutsene->bTrigger = true;
     tzipel_cutsene->on_trigger_function = [&haman, haman_cutscene]
     {
-        //TODO: play tzipel cutscene
+        AudioPlayer::PlayAudio("Resources/audio/Tziple_cutscene.wav");
         haman_cutscene->visible = true;
         haman->visible = true;
     };
@@ -82,7 +90,7 @@ int main()
     opening_cutsene->bTrigger = true;
     opening_cutsene->on_trigger_function = []
     {
-        //TODO: play opening cutscene
+        AudioPlayer::PlayAudio("Resources/audio/Opening-cutscene.wav");
     };
     map->AddObject(opening_cutsene);
 
@@ -113,7 +121,7 @@ int main()
         ClearBackground(WHITE);
 
         if (game.game_state == Menu) game.HandleMenu();
-        if (game.game_state == Gaming) game.HandleGame(GetFrameTime(), true);
+        if (game.game_state == Gaming) game.HandleGame(GetFrameTime());
         else if (game.game_state == CreditCardInput) game.HandleFileUpload();
         else if (game.game_state == Won) DrawText("Holy shit you won", 50 , (window.height / 2), 72, GREEN);
         else if (game.game_state == Lost) DrawText("You ded lol", 50 , (window.height / 2), 72, RED);

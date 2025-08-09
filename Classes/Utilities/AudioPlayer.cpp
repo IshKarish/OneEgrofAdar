@@ -4,7 +4,9 @@
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
 
-void AudioPlayer::PlayAudio(const char* audioPath)
+void AudioPlayer::PlayAudio(const char* audioPath, const bool async)
 {
-    PlaySound(TEXT(audioPath), nullptr, SND_FILENAME | SND_SYNC);
+    if (async) PlaySound(TEXT(audioPath), nullptr, SND_FILENAME | SND_ASYNC);
+    else PlaySound(TEXT(audioPath), nullptr, SND_FILENAME | SND_SYNC);
+
 }

@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include <functional>
 #include <string>
 
 class FileUploader
@@ -6,6 +7,9 @@ class FileUploader
     std::string filePath;
 
 public:
-    static void GetUserInput();
-    static std::string ReadTextFile();
+    void GetUserInput();
+    std::string ReadTextFile();
+
+    // std functions
+    std::function<void()> on_upload_failed;
 };

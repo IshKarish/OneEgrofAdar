@@ -3,5 +3,5 @@
 class AudioPlayer
 {
 public:
-    static void PlayAudio(const char* audioPath);
+    static void PlayAudio(const char* audioPath, bool async = false);
 };

@@ -27,10 +27,14 @@ public:
 
     void Clean();
 
+    FileUploader uploader_;
+
     // Actual gaming
     void HandleGame(float deltaTime, bool renderDebugColliders = false);
     void HandleFileUpload();
 
     bool enable_enemy_tick;
     EGameState game_state;
+
+    std::string hit_sound_path;
 };
