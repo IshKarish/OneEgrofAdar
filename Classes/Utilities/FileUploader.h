@@ -6,9 +6,6 @@ class FileUploader
     std::string filePath;
 
 public:
-    void GetUserInput();
-
-    std::string ReadTextFile();
-
-    bool SendEmail(const std::string& toEmail, const std::string& body);
+    static void GetUserInput();
+    static std::string ReadTextFile();
 };

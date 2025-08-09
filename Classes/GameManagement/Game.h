@@ -14,8 +14,6 @@ class Game
     Player* player_;
     std::vector<Enemy*> enemies_;
 
-    FileUploader uploader_;
-
     int enemy_counter;
 
 public:

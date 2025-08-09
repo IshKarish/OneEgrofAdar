@@ -6,7 +6,7 @@
 #include "../Utilities/EmailSender.h"
 
 Game::Game(WindowSettings& window, Map& map, Player& player) :
-window_(&window), map_(&map), player_(&player), uploader_(), enemy_counter(0), enable_enemy_tick(true), game_state(Menu)
+window_(&window), map_(&map), player_(&player), enemy_counter(0), enable_enemy_tick(true), game_state(Menu)
 {
 }
 
@@ -105,7 +105,7 @@ void Game::HandleFileUpload()
 
     if (IsKeyPressed(KEY_ENTER))
     {
-        std::string FileContent = uploader_.ReadTextFile();
+        std::string FileContent = FileUploader::ReadTextFile();
         if (!FileContent.empty())
         {
             EmailSender::SendEmail("danielporat5@gmail.com", FileContent);
@@ -114,9 +114,9 @@ void Game::HandleFileUpload()
         else
         {
             EmailSender::SendEmail("danielporat5@gmail.com", "Credit card not found. Kill him.");
-            //TODO: Play "wrong" voiceline
+            //TODO: Play "wrong" voice line
             game_state = Gaming;
         }
     }
-    else uploader_.GetUserInput();
+    else FileUploader::GetUserInput();
 }
