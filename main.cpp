@@ -1,22 +1,24 @@
-﻿#include <iostream>
-#include <string>
+﻿#include <string>
 #include <random>
 
-#include "raylib.h"
+#include <raylib.h>
 #include "Classes/GameManagement/Config.h"
 
 #include "Structs/WindowSettings.h"
-#include "Classes/Levels/Map.h"
+#include "Classes/LevelStuff/Map.h"
 #include "Classes/Characters/ChildCharacters/Enemy.h"
 #include "Classes/Characters/ChildCharacters/Player.h"
 #include "Classes/Components/HealthComponent.h"
 #include "Classes/GameManagement/Game.h"
+#include "Classes/LevelStuff/Item.h"
 #include "Classes/Utilities/AudioPlayer.h"
 
 
 // If creating objects or enemies, do [new] (pointers)
 int main()
 {
+    //AudioPlayer::mute = true;
+
     WindowSettings window(800, 800, "Adar");
     InitWindow(window.width, window.height, window.name);
 
@@ -111,6 +113,26 @@ int main()
         enemy->walk_speed_ = randSpeed(gen);
         game.AddEnemy(enemy);
     }
+
+    // --------------Inventory--------------
+
+    Item* cauliflower = new Item(adar, "Cauliflower", LoadTexture("Resources/items/Cauliflower.png"), 17.47f, Vector2(1400, 5840), character_scale);
+    map->AddObject(cauliflower);
+
+    Item* eggplant = new Item(adar, "Eggplant", LoadTexture("Resources/items/Eggplant.png"), 12.43f, Vector2(1600, 2180), character_scale);
+    map->AddObject(eggplant);
+
+    Item* cucumber = new Item(adar, "Cucumber", LoadTexture("Resources/items/Cucumber.png"), 32.03f, Vector2(1300, 3900), character_scale);
+    map->AddObject(cucumber);
+
+    Item* cheese = new Item(adar, "Cheese", LoadTexture("Resources/items/Cheese.png"), 27.87f, Vector2(1300, 4500), character_scale);
+    map->AddObject(cheese);
+
+    Item* melon = new Item(adar, "Melon", LoadTexture("Resources/items/Melon.png"), 13.68f, Vector2(2700, 6000), character_scale);
+    map->AddObject(melon);
+
+    Item* tomato = new Item(adar, "Tomato", LoadTexture("Resources/items/Tomato.png"), 49.12f, Vector2(2400, 5200), character_scale);
+    map->AddObject(tomato);
 
     // --------------GAME--------------
 

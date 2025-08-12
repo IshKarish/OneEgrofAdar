@@ -1,6 +1,6 @@
 ﻿#include "../Utilities/Utilities.h"
 
-#include "../../Structs/WindowSettings.h"
+#include <stdexcept>
 
 std::string Utilities::CodepointToUtf8(const int key)
 {
@@ -54,4 +54,30 @@ void Utilities::DrawTextWrapped(const std::string& text, int x, int y, int fontS
     if (!line.empty()) {
         DrawText(line.c_str(), x, posY, fontSize, color);
     }
+}
+
+bool Utilities::IsNumeric(const std::string &str)
+{
+    if (str.empty()) return false;
+    for (char c : str)
+    {
+        if (c < '0' || c > '9') return false;
+    }
+
+    return true;
+}
+
+int Utilities::StringToInt(const std::string &str)
+{
+    if (str.empty())
+        throw std::invalid_argument("Empty string");
+
+    size_t pos;
+    int value = std::stoi(str, &pos);
+
+    // Ensure the whole string was converted (no extra chars)
+    if (pos != str.size())
+        throw std::invalid_argument("String contains non-numeric characters");
+
+    return value;
 }

@@ -5,10 +5,12 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(OneEgrofAdar main.cpp
         Resources
-        Classes/Levels/Object.h
-        Classes/Levels/Object.cpp
-        Classes/Levels/Map.h
-        Classes/Levels/Map.cpp
+        Classes/LevelStuff/Object.h
+        Classes/LevelStuff/Object.cpp
+        Classes/LevelStuff/Map.h
+        Classes/LevelStuff/Map.cpp
+        Classes/LevelStuff/Item.h
+        Classes/LevelStuff/Item.cpp
         Classes/Characters/BaseCharacter.h
         Classes/Characters/BaseCharacter.cpp
         Classes/Characters/ChildCharacters/Player.h
@@ -30,6 +32,7 @@ add_executable(OneEgrofAdar main.cpp
         Classes/Utilities/AudioPlayer.h
         Classes/Utilities/AudioPlayer.cpp
 )
+
 
 find_package(raylib CONFIG REQUIRED)
 target_link_libraries(OneEgrofAdar PRIVATE raylib)

@@ -1,7 +1,7 @@
 ﻿#include "Object.h"
 #include "raymath.h"
 
-Object::Object(const std::string& name, const Texture2D &texture, const Vector2 pos, const float scale, const bool trigger) : name_(name),
+Object::Object(const std::string& name, const Texture2D &texture, const Vector2& pos, const float scale, const bool trigger) : name_(name),
     texture_(texture), world_pos_(pos), scale_(scale), bTrigger(trigger), visible(true)
 {
 

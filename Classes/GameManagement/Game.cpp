@@ -5,6 +5,7 @@
 #include "../Components/HealthComponent.h"
 #include "../Utilities/AudioPlayer.h"
 #include "../Utilities/EmailSender.h"
+#include "../Utilities/Utilities.h"
 
 Game::Game(WindowSettings& window, Map& map, Player& player) :
 window_(&window), map_(&map), player_(&player), enemy_counter(0), uploader_(), enable_enemy_tick(true), game_state(Menu)
@@ -78,9 +79,18 @@ void Game::Render(const bool renderDebugColliders)
     player_->Render(renderDebugColliders);
     player_->RenderHealth(Vector2(10, 10), 32);
 
+    if (IsKeyDown(KEY_TAB))
+    {
+        player_->RenderInventory(Vector2(10, 50), 32, BLUE);
+        std::string PressedChar = Utilities::CodepointToUtf8(GetCharPressed());
+
+        if (Utilities::IsNumeric(PressedChar))
+            player_->UseItem(Utilities::StringToInt(PressedChar) - 1);
+    }
+
     std::string EnemiesCounter = std::to_string(enemy_counter);
     EnemiesCounter.append(" enemies left!");
-    DrawText(EnemiesCounter.c_str(), 10, 50, 32, RED);
+    DrawText(EnemiesCounter.c_str(), 400, 10, 32, RED);
 }
 
 void Game::Clean()

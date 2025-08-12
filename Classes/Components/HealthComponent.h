@@ -12,6 +12,7 @@ public:
     explicit HealthComponent(float maxHealth = 100);
 
     void TakeDamage(float amount);
+    void Heal(const float amount) { health_ += amount; }
 
     // Getters
     float GetHealth() const { return health_; }

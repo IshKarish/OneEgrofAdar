@@ -3,7 +3,7 @@
 #include "../Utilities/FileUploader.h"
 #include "../../Enums/EGameState.h"
 #include "../../Structs/WindowSettings.h"
-#include "../Levels/Map.h"
+#include "../LevelStuff/Map.h"
 #include "../Characters/ChildCharacters/Enemy.h"
 #include "../Characters/ChildCharacters/Player.h"
 

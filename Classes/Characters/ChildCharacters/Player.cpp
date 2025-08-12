@@ -1,6 +1,7 @@
 ﻿#include "Player.h"
 
 #include "../../Components/HealthComponent.h"
+#include "../../LevelStuff/Item.h"
 
 void Player::Tick(const float DeltaTime)
 {
@@ -60,4 +61,33 @@ void Player::Clean()
 {
     BaseCharacter::Clean();
     UnloadTexture(punch_);
+}
+
+void Player::UseItem(const int index)
+{
+    if (index >= static_cast<int>(inventory_.size())) return;
+
+    health_comp_->Heal(inventory_.at(index)->health_);
+    inventory_.erase(inventory_.begin() + index);
+}
+
+void Player::RenderInventory(const Vector2& position, const int& fontSize, const Color color)
+{
+    std::string InventoryStr = "";
+    for (int i = 0; i < inventory_.size(); ++i)
+    {
+        Item* current_item = inventory_.at(i);
+
+        InventoryStr.append(std::to_string(i + 1));
+        InventoryStr.append(". ");
+        InventoryStr.append(current_item->GetName());
+        InventoryStr.append(" (Heals you by ");
+        InventoryStr.append(std::to_string(current_item->health_), 0, 5);
+        InventoryStr.append(").");
+
+        InventoryStr.append("\n");
+    }
+
+    if (InventoryStr != "") DrawText(InventoryStr.c_str(), position.x, position.y, fontSize, color);
+    else DrawText("You have nothing lol", position.x, position.y, fontSize, color);
 }

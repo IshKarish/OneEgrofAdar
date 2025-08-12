@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../Levels/Map.h"
+#include "../LevelStuff/Map.h"
 
 class Config
 {
